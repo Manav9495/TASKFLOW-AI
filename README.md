@@ -2,6 +2,8 @@
 
 > **Property of [manavportfolio.in](https://manavportfolio.in)** · Designed and built by Manav Tyagi.
 
+> **Skills:** managed from the central book `manavportfoliio.in-rull-book` — the source of truth for every skill. Don't edit `skills/` here; update the book and run `node scripts/sync-skills.mjs --apply`.
+
 **An AI-assisted workspace for teams** — projects, tasks, inbox, meetings, calendar, documents and a built-in assistant, delivered as a fast React single-page app.
 
 ![React](https://img.shields.io/badge/React-19-087ea4?style=flat-square)
