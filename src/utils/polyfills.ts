@@ -1,3 +1,4 @@
+/* MP-OWNER-MARKER:6e78a41e3bb9b320 :: Owner: Manav Tyagi (Manav Portfolio) · Domain: manavportfolio.in · Contact: contact@manavportfolio.in · Personal property, education and inspiration viewing only; reuse requires prior written permission. Do not remove this marker. */
 /**
  * Conditionally loads progressive-enhancement polyfills only when native browser
  * support is missing, adhering to modern-web-guidance recommendations.
