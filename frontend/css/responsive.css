@@ -1,0 +1,111 @@
+/* MP-OWNER-MARKER:6e78a41e3bb9b320 :: Owner: Manav Tyagi (Manav Portfolio) · Domain: manavportfolio.in · Contact: contact@manavportfolio.in · Personal property, education and inspiration viewing only; reuse requires prior written permission. Do not remove this marker. */
+/* ==========================================================================
+   Responsive refinements
+   Breakpoints mirror the React app: sm 640, md 768, lg 1024, xl 1280,
+   2xl 1536 plus the custom min-[1340px] header rule.
+   ========================================================================== */
+
+/* Small mobile (320-389): stack dense toolbars and hide decorative labels */
+@media (max-width: 479px) {
+  .page {
+    padding-inline: var(--space-3);
+    gap: var(--space-5);
+  }
+  .header__inner {
+    padding-inline: var(--space-3);
+  }
+  .brand__text {
+    font-size: 14px;
+  }
+  .brand__mark {
+    width: 30px;
+    height: 30px;
+  }
+  .toast-host {
+    right: 8px;
+    bottom: 8px;
+    max-width: calc(100vw - 16px);
+  }
+  .inbox-tabs,
+  .inbox-tab {
+    padding-inline: 8px;
+  }
+  .section-head__title {
+    font-size: var(--text-headline-lg-mobile);
+    line-height: var(--lh-headline-lg-mobile);
+  }
+  .t-display-lg {
+    font-size: 30px;
+    line-height: 38px;
+  }
+  .doc-preview__header {
+    padding-inline: var(--space-4);
+  }
+  .chamber__dock-btn {
+    padding-inline: 10px;
+  }
+  .chamber__dock-btn span:last-child:not(.material-symbols-outlined) {
+    display: none;
+  }
+}
+
+/* Mobile (<=767): single-column board tables, hidden long meta */
+@media (max-width: 767px) {
+  .table th,
+  .table td {
+    padding-inline: 8px;
+  }
+  .bar-chart__axis {
+    display: none;
+  }
+  .calendar-status,
+  .inbox-reader,
+  .doc-preview__reading {
+    padding-inline: var(--space-4);
+  }
+  .profile-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablet (768-1023): two columns where appropriate */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .chamber__nodes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .auth-panel--demo {
+    order: 2;
+  }
+  .auth-panel--form {
+    order: 1;
+  }
+}
+
+/* Laptop (1024-1279) - dashboard columns keep the 5/3/4 rhythm */
+
+/* Wide desktop (>=1536) */
+@media (min-width: 1536px) {
+  .header__actions {
+    gap: 10px;
+  }
+  .profile-pill {
+    padding-right: 12px;
+  }
+}
+
+/* Print: readable documents only */
+@media print {
+  .header,
+  .footer,
+  .toast-host,
+  .chamber__dock-wrap,
+  dialog {
+    display: none !important;
+  }
+  .page-main {
+    padding-top: 0;
+  }
+  body {
+    background: #fff;
+  }
+}

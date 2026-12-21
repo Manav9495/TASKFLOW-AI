@@ -1,0 +1,113 @@
+/* MP-OWNER-MARKER:6e78a41e3bb9b320 :: Owner: Manav Tyagi (Manav Portfolio) · Domain: manavportfolio.in · Contact: contact@manavportfolio.in · Personal property, education and inspiration viewing only; reuse requires prior written permission. Do not remove this marker. */
+/* ==========================================================================
+   My Tasks
+   ========================================================================== */
+.task-list {
+  display: flex;
+  flex-direction: column;
+}
+.task-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-lg);
+  transition: background var(--transition-fast);
+}
+.task-item + .task-item {
+  border-top: 1px solid var(--surface-container-low);
+}
+.task-item:hover {
+  background: color-mix(in srgb, var(--surface-container-low) 40%, transparent);
+}
+@media (min-width: 768px) {
+  .task-item {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+.task-item__main {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.task-item__side {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+  padding-left: 28px;
+}
+@media (min-width: 768px) {
+  .task-item__side {
+    padding-left: 0;
+  }
+}
+.task-item__ai {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .task-item__ai {
+    display: inline;
+  }
+}
+.is-done {
+  text-decoration: line-through;
+  color: var(--outline);
+}
+.timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--surface-container-low);
+  color: var(--on-surface-variant);
+  transition: background var(--transition-fast);
+}
+.timer-pill:hover {
+  background: var(--surface-container);
+}
+.timer-pill.is-active {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+/* Kanban */
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+@media (max-width: 1279px) {
+  .kanban {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .kanban {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.kanban__col {
+  background: color-mix(in srgb, var(--surface-container-low) 70%, transparent);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 320px;
+}
+.kanban-card {
+  background: var(--surface-container-lowest);
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}

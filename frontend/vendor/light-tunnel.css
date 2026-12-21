@@ -1,0 +1,89 @@
+/*
+ * LightTunnel mount styles - adapted for TaskFlow AI.
+ * Copyright (c) 2026 David Haz - React Bits.
+ * Licensed under MIT + Commons Clause License Condition v1.0.
+ * Full license text: skills/light-tunnel/LICENSE.md and THIRD-PARTY-LICENSES.md.
+ *
+ * MODIFIED for TaskFlow AI: scoped to the authentication pages (body.is-auth)
+ * and recoloured to the emerald/ice brand palette. The upstream
+ * html/body background rules were intentionally not copied so the workspace
+ * keeps its light Material 3 surface.
+ */
+
+:root {
+  --tunnel-base:
+    radial-gradient(110% 80% at 50% -10%, rgba(53, 232, 121, 0.14), transparent 62%),
+    radial-gradient(90% 70% at 92% 100%, rgba(0, 109, 50, 0.2), transparent 64%),
+    #04120b;
+  --tunnel-veil:
+    radial-gradient(
+      ellipse 78% 68% at 50% 44%,
+      transparent 30%,
+      rgba(4, 18, 11, 0.24) 70%,
+      rgba(4, 18, 11, 0.7) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(4, 18, 11, 0.55) 0%,
+      transparent 20%,
+      transparent 72%,
+      rgba(4, 18, 11, 0.75) 100%
+    );
+}
+
+body.is-auth {
+  background: transparent;
+}
+body.is-auth .auth-shell {
+  background: transparent;
+}
+
+.tunnel-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--tunnel-base);
+  contain: layout style paint;
+}
+.tunnel-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0.78;
+  transition: opacity 0.8s ease;
+}
+.tunnel-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--tunnel-veil);
+}
+.tunnel-bg.tunnel-fallback .tunnel-canvas {
+  display: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .tunnel-canvas {
+    opacity: 0.3;
+  }
+}
+@media (prefers-contrast: more) {
+  .tunnel-canvas {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tunnel-canvas {
+    transition: none;
+  }
+}
+@media (max-width: 720px) {
+  .tunnel-canvas {
+    opacity: 0.66;
+  }
+}

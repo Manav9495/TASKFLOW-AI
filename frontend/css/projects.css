@@ -1,0 +1,194 @@
+/* MP-OWNER-MARKER:6e78a41e3bb9b320 :: Owner: Manav Tyagi (Manav Portfolio) · Domain: manavportfolio.in · Contact: contact@manavportfolio.in · Personal property, education and inspiration viewing only; reuse requires prior written permission. Do not remove this marker. */
+/* ==========================================================================
+   Projects
+   ========================================================================== */
+.projects-layout {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-6);
+  align-items: start;
+}
+.projects-main {
+  grid-column: span 8;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.projects-side {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+@media (max-width: 1023px) {
+  .projects-main,
+  .projects-side {
+    grid-column: span 12;
+  }
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+@media (max-width: 767px) {
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.project-card {
+  background: var(--surface-container-lowest);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+.project-card:hover {
+  box-shadow: var(--shadow-md);
+}
+.project-card__title {
+  margin-top: var(--space-2);
+  transition: color var(--transition-fast);
+}
+.project-card:hover .project-card__title {
+  color: var(--primary);
+}
+.project-card__foot {
+  margin-top: var(--space-5);
+  padding: 12px 8px 0;
+  margin-inline: -8px;
+  background: color-mix(in srgb, var(--surface-container-low) 40%, transparent);
+  border-radius: var(--radius-md);
+}
+
+.filter-menu {
+  width: 176px;
+  padding: 6px;
+}
+.filter-menu .dropdown__item.is-active {
+  background: color-mix(in srgb, var(--primary-container) 30%, transparent);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.feed-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast);
+}
+.feed-item:hover {
+  background: var(--surface-container-low);
+}
+.feed-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.feed-icon--secondary {
+  background: color-mix(in srgb, var(--secondary-container) 40%, transparent);
+  color: var(--on-secondary-container);
+}
+.feed-icon--primary {
+  background: color-mix(in srgb, var(--primary-container) 30%, transparent);
+  color: var(--primary);
+}
+.feed-icon--neutral {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+.feed-icon--tertiary {
+  background: var(--tertiary-fixed);
+  color: var(--on-tertiary-fixed-variant);
+}
+
+/* Gantt */
+.gantt-head {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--surface-container-low);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--outline);
+  text-transform: uppercase;
+}
+.gantt-head__weeks {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  text-align: center;
+}
+.gantt-row {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: var(--space-2);
+  align-items: center;
+}
+.gantt-row__name {
+  padding-right: 8px;
+  min-width: 0;
+}
+.gantt-row__track {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  align-items: center;
+  background: color-mix(in srgb, var(--surface-container-low) 60%, transparent);
+  border-radius: var(--radius-md);
+  padding: 6px;
+}
+.gantt-bar {
+  height: 24px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  padding-inline: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+
+.project-row {
+  cursor: pointer;
+}
+
+/* ---------- Reference details ---------- */
+.spark-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 28px;
+  width: 100%;
+}
+.spark-bars span {
+  flex: 1;
+  background: var(--surface-container-low);
+  border-radius: 2px 2px 0 0;
+}
+.spark-bars span.is-secondary {
+  background: var(--secondary-fixed-dim);
+}
+.spark-bars span.is-primary {
+  background: var(--primary);
+  box-shadow: 0 0 8px rgba(53, 232, 121, 0.6);
+}

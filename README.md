@@ -1,7 +1,6 @@
 <!-- MP-OWNER-MARKER:6e78a41e3bb9b320 :: Owner: Manav Tyagi (Manav Portfolio) · Domain: manavportfolio.in · Contact: contact@manavportfolio.in · Personal property, education and inspiration viewing only; reuse requires prior written permission. Do not remove this marker. -->
 # TaskFlow AI
 
-
 > **Owned by [Manav Portfolio](https://manavportfolio.in)** — published under the
 > manavportfolio.in domain. Personal project by Manav Tyagi. Educational and
 > inspirational viewing is welcome; any other use requires prior written
@@ -11,163 +10,182 @@
 
 > **Skills:** managed from the central book `MP-Design-Rull-Book` — the source of truth for every skill. Don't edit `skills/` here; update the book and run `node scripts/sync-skills.mjs --apply`.
 
-**An AI-assisted workspace for teams** — projects, tasks, inbox, meetings, calendar, documents and a built-in assistant, delivered as a fast React single-page app.
+**An AI-assisted workspace for teams** — projects, tasks, inbox, meetings, calendar, documents and a built-in assistant, delivered as a dependency-free HTML/CSS/JavaScript single-page app.
 
-![React](https://img.shields.io/badge/React-19-087ea4?style=flat-square)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178c6?style=flat-square)
-![Vite](https://img.shields.io/badge/Vite-6-646cff?style=flat-square)
-![Tailwind](https://img.shields.io/badge/Tailwind-3.4-38bdf8?style=flat-square)
+![HTML5](https://img.shields.io/badge/HTML5-semantic-e34f26?style=flat-square)
+![CSS3](https://img.shields.io/badge/CSS3-design%20tokens-1572b6?style=flat-square)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES2022%20modules-f7df1e?style=flat-square)
+![Zero dependencies](https://img.shields.io/badge/runtime%20dependencies-0-006d32?style=flat-square)
 
 ---
 
 ## Overview
 
-TaskFlow AI is a front-end product prototype for a modern team workspace. Everything is client-side: a central `WorkspaceContext` holds navigation state and the workspace data, and a set of page components render each area of the product. The data layer is currently a rich mock workspace (`src/data/mockWorkspace.ts`), making it easy to demo and easy to swap for a real API later.
+TaskFlow AI is a front-end product prototype for a modern team workspace. Everything is
+client-side: a central store (`frontend/js/state.js`) holds navigation state and workspace data,
+and a set of page modules renders each area of the product. The data layer is a rich mock
+workspace (`frontend/js/data.js`) persisted to `localStorage`, making it easy to demo and easy to
+swap for a real API later.
+
+**Framework-free:** no React, React DOM, JSX/TSX, Vite, Tailwind or TypeScript at runtime. The
+frontend is plain ES modules loaded directly by the browser.
 
 ## Features
 
-- **Dashboard** — a workspace overview with activity, upcoming work and quick actions.
-- **Projects** — project cards with status, priority, tags, progress, team avatars and a timeline view.
-- **My Tasks** — task list with assignees, due dates, priority, status, tags, attachments and a focus timer.
-- **Inbox** — messages with sender roles, timestamps and read state.
-- **Meetings** — three sub-views: notes, vault and chamber, plus screen-share modal support.
-- **Calendar** — a workspace calendar view.
-- **Documents** — a document library with an in-app preview modal.
-- **AI Assistant** — a dedicated assistant page for workspace-aware help.
-- **Settings & Profile** — role-aware profile (CEO / Admin / Employee) and preferences with switch controls.
-- **Auth screens** — sign-in and sign-up pages.
-- **Command palette** — keyboard-driven navigation and actions.
-- **Quick create** — a modal for creating new items from anywhere.
+- **Dashboard** — workspace overview with KPIs, charts, activity, upcoming work and quick actions.
+- **Projects** — cards, list and Gantt views with status filters, telemetry, git panel and feed.
+- **My Tasks** — grouped list and Kanban board, search, focus timers, batch complete.
+- **Inbox** — three-pane triage with tabs, filters, message reader, code copy, artifacts, smart replies and composer.
+- **Meetings** — notes/agenda, AI session vault and a live call chamber with timer, stage, participants, copilot sidebar and controls.
+- **Calendar** — focus planner, source filters, timeline grid, AI schedule guard and weekend rail.
+- **Documents** — grid/list/graph views, pinned specs, search, filters, upload and a full document table.
+- **AI Assistant** — chat stream, code blocks, deployable extracted actions, automations, context documents and privacy monitor.
+- **Settings & Profile** — role-aware profile (CEO / Admin / Employee), vault controls, AI runtime and quantization settings.
+- **Auth screens** — sign-in and sign-up UI with demo panels and password strength meter.
+- **Command palette** (⌘K), **quick create**, **document preview**, **screen share** and **privacy** dialogs.
 
 ## Tech Stack
 
 | Layer | Technology |
 |---|---|
-| UI | React 19 + React DOM 19 |
-| Language | TypeScript 5.7 (strict, `tsc --noEmit` gate) |
-| Build | Vite 6 (`@vitejs/plugin-react`) |
-| Styling | Tailwind CSS 3.4 + PostCSS + Autoprefixer |
-| Polyfills | `@oddbird/popover-polyfill`, `input-switch-polyfill` |
-| State | React Context (`WorkspaceContext`) |
+| Markup | HTML5 (semantic, one shell document) |
+| Styling | CSS3 — custom properties, design tokens, component stylesheets, responsive breakpoints |
+| Behaviour | Vanilla JavaScript (ES2022 modules), native DOM APIs, event delegation |
+| State | Central store with subscribers (`state.js`) |
+| Persistence | `localStorage` (same key/schema as the previous version) |
+| Routing | Hash router (`#/dashboard`, `#/projects`, …) |
+| Icons | Material Symbols (Google Fonts CDN) |
+| Build step | **None** |
 
 ## Project Structure
 
 ```
 TASKFLOW AI/
-├── index.html                  # Vite entry document
-├── package.json                # Scripts and dependencies
-├── vite.config.ts              # React plugin, esnext target
-├── tailwind.config.js          # Tailwind theme extension
-├── postcss.config.js           # Tailwind + autoprefixer
-├── tsconfig.json               # TypeScript configuration
-├── public/                     # Static assets served as-is
-│   ├── logo-mark.png
-│   └── meeting-logo.png
-└── src/
-    ├── main.tsx                # React root
-    ├── App.tsx                 # Page router (switch on activePage)
-    ├── index.css               # Tailwind layers + global styles
-    ├── vite-env.d.ts
-    ├── assets/                 # Bundled images
-    ├── logo/                   # Brand artwork
-    ├── context/
-    │   └── WorkspaceContext.tsx # Active page + workspace state
-    ├── data/
-    │   └── mockWorkspace.ts    # Demo data for every page
-    ├── types/
-    │   └── workspace.ts        # PageId, ProjectItem, TaskItem, InboxMessage…
-    ├── utils/
-    │   └── polyfills.ts        # Popover / switch polyfill bootstrapping
-    ├── pages/
-    │   ├── DashboardPage.tsx
-    │   ├── ProjectsPage.tsx
-    │   ├── MyTasksPage.tsx
-    │   ├── InboxPage.tsx
-    │   ├── MeetingsPage.tsx
-    │   ├── CalendarPage.tsx
-    │   ├── DocumentsPage.tsx
-    │   ├── AIAssistantPage.tsx
-    │   ├── SettingsPage.tsx
-    │   ├── ProfilePage.tsx
-    │   └── AuthPages.tsx
-    └── components/
-        ├── layout/             # Header, Footer
-        ├── common/             # Avatar, BrandLogos, ModalDialog, SwitchControl, ToastHost
-        └── modals/             # CommandPalette, QuickCreate, DocPreview, ScreenShare, Privacy
+├── index.html                   # entry document (web root is the project root in dev)
+├── frontend/
+│   ├── css/                     # reset, tokens, global, layout, components, one file per page
+│   ├── js/
+│   │   ├── app.js               # bootstrap, rendering, delegated events
+│   │   ├── router.js            # hash routing
+│   │   ├── state.js             # central store + actions
+│   │   ├── storage.js           # localStorage persistence
+│   │   ├── data.js              # mock workspace data
+│   │   ├── utils.js             # escaping, ids, formatting, avatar markup
+│   │   ├── components/          # header, footer, toast, dialog helpers
+│   │   ├── pages/               # one module per view
+│   │   └── modals/              # command palette, quick create, document preview, screen share, privacy
+│   ├── vendor/                  # React Bits LightTunnel vanilla port (third-party, licensed)
+│   ├── assets/                  # brand images and favicon
+│   └── LICENSES/README.md        # pointer to the root license texts
+├── skills/                      # synced skills from the central rule book
+├── scripts/
+│   ├── dev-server.mjs           # zero-dependency static server (serves the project root)
+│   ├── stage-deploy.mjs         # assembles dist/ (index.html + frontend/) for deployment
+│   ├── check-frontend.mjs       # import/asset/marker static checks
+│   └── verify-ownership.py      # owner-marker verifier
+├── docs/                        # migration, testing and provenance reports
+├── wrangler.jsonc               # Cloudflare Workers static assets (serves dist/)
+├── package.json                 # scripts only - no dependencies
+├── LICENSE / LICENSES.md
+├── NOTICE.md
+├── THIRD-PARTY-NOTICES.md
+└── THIRD-PARTY-LICENSES.md
 ```
 
 ## Getting Started
 
-**Requirements:** Node.js 20+ and npm.
+**Requirements:** Node.js 20+ (only for the local dev server and the static checks).
 
 ```bash
-# from the project folder
-npm install
 npm run dev
 ```
 
-Vite prints the local URL (usually `http://localhost:5173`). Open it in any modern browser.
+The zero-dependency server prints `http://localhost:5173`. Open it in any modern browser.
+There is no install step and no build step.
+
+### Demo access
+
+The app always opens on the **login** page. The demo credentials are pre-filled:
+
+| Field | Value |
+|---|---|
+| Work email | `contact@manavportfolio.in` |
+| Master vault passphrase | `TaskflowDemo!2026` |
+
+Signing in continues to the dashboard as the demo user. **Create Workspace (sign up)** is only
+for adding a new company to TaskFlow; it also continues to the dashboard. This is a front-end
+demo - there is no real authentication, and the demo session is stored in `localStorage`.
+Use **Lock Vault** in the profile menu to return to the login page.
 
 ### Scripts
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Start the Vite dev server with HMR |
-| `npm run build` | Type-check (`tsc --noEmit`) then build to `dist/` |
-| `npm run preview` | Serve the production build locally |
+| `npm run dev` | Serve the project root at http://localhost:5173 |
+| `npm run check` | Validate module imports, asset paths, owner markers, duplicate ids and React leftovers |
+| `npm run stage` | Assemble the deployable site in `dist/` (`index.html` + `frontend/`) |
+| `npm run preview` | Stage and preview the Worker locally with Wrangler |
+| `npm run deploy` | Stage and deploy the static frontend to Cloudflare Workers (requires Wrangler auth) |
 
 ## Deployment
 
-The build output in `dist/` is fully static, so it deploys to any static host (Vercel, Netlify, GitHub Pages, Cloudflare Pages):
+The deployment is a static-assets Cloudflare Worker (`wrangler.jsonc` → `assets.directory:
+./dist`). `npm run stage` copies the root `index.html` plus `frontend/` into `dist/`, so the
+repository root is never served directly (docs, skills and license files stay off the web). The
+previous React deployment remains available for rollback until the new version passes validation.
 
 ```bash
-npm run build
+npx wrangler deploy --dry-run   # validate configuration
+npx wrangler dev               # local preview
+npx wrangler deploy            # promote after approval
 ```
 
-Then upload/serve `dist/`. Configure the host to rewrite unknown paths to `/index.html` (the app is a client-rendered SPA). The production domain is [manavportfolio.in](https://manavportfolio.in).
+**Rollback:** Cloudflare dashboard → Workers & Pages → `taskflow-ai` → Deployments → restore the
+previous version, or `npx wrangler rollback`. The React implementation is also preserved in git
+at tag `react-v2.4-baseline`.
 
-## Notes & Next Steps
+## Testing
 
-- All data is mocked in `src/data/mockWorkspace.ts`; replace it with real API calls in `WorkspaceContext` when a backend exists.
-- The app uses popover/switch polyfills for browser support; they are wired in `src/utils/polyfills.ts`.
-- Accessibility: dialogs use a shared `ModalDialog`, toasts announce via `ToastHost`, and controls are real buttons/inputs.
+- Static gate: `npm run check`.
+- Responsive validation at 320 / 390 / 768 / 1280 / 1440 px.
+- Functional checklist and performance comparison: [`docs/TESTING-REPORT.md`](docs/TESTING-REPORT.md).
+- Migration audit and feature mapping: [`docs/MIGRATION-REPORT.md`](docs/MIGRATION-REPORT.md).
+
+## Notes
+
+- All data is local mock data persisted in `localStorage`; replace `state.js` actions with real API calls when a backend exists.
+- Existing local data from the React version is preserved (same storage key `taskflow_ai_local_vault_v24`).
+- Layout widths: the navigation and footer span up to 1750px, the content column up to 1350px, both centered with fluid padding on smaller screens.
+- The login/signup backdrop is the **React Bits LightTunnel**, using the vanilla WebGL2 port from this project's synced `light-tunnel` skill (MIT + Commons Clause, © David Haz). It is recoloured to the emerald palette, mounted only on the auth pages, and un-mounted on navigation. See `frontend/vendor/` and the third-party notices.
+- Accessibility: native `<dialog>` focus management, labelled controls, keyboard support and delegated listeners without leaks.
+- A branded preloader shows briefly on first load. The MANAV PORTFOLIO wordmark (`frontend/assets/logo.svg`) and the line "Property of manavportfolio.in · contact@manavportfolio.in" appear in the preloader and both footers.
 
 ## Skills
 
-Project skills live in [`skills/`](skills/) at the root of this project. Add new
-skills and updates there first; they are later synced into the main rule book,
-[`MP-Design-Rull-Book`](https://github.com/Manav9495/MP-Design-Rull-Book).
+Project skills live in [`skills/`](skills/) at the root of this project. They are synced from the
+central rule book, [`MP-Design-Rull-Book`](https://github.com/Manav9495/MP-Design-Rull-Book); see
+[`RULE-BOOK.md`](RULE-BOOK.md) and [`docs/SKILL-PROVENANCE.md`](docs/SKILL-PROVENANCE.md).
 
 ## License
 
-© Manav Tyagi. All rights reserved. This project is proprietary to the owner of this repository.
+This repository is **mixed-license and source-available** - it is not open source. See
+[`LICENSES.md`](LICENSES.md) for the full map.
+
+| Material | License |
+|---|---|
+| UX/UI designs, branding, copy | ManavPortfolio Proprietary (root [`LICENSE`](LICENSE)) |
+| Original HTML/CSS/JS application code | PolyForm Noncommercial 1.0.0 |
+| Original skill instructions and documentation | CC BY-NC 4.0 |
+| Original illustrations and design assets | CC BY-NC-ND 4.0 |
+| Imported skills, fonts and icon fonts | Their original licenses (see [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)) |
+
+Required Notice (PolyForm Noncommercial): Copyright © 2026 Manav Tyagi · https://manavportfolio.in
+
+For licensing or collaboration enquiries, write to
+[contact@manavportfolio.in](mailto:contact@manavportfolio.in).
 
 ---
 
 **Property of [manavportfolio.in](https://manavportfolio.in)**
 
-## Licences
-
-This repository is **mixed-license and source-available** - it is not open source.
-The root [`LICENSE`](LICENSE) is the primary project licence (ManavPortfolio Proprietary); other Manav
-Portfolio licences apply only to the content types described below, and
-third-party material always keeps its original licence.
-
-| Licence | How it applies to this project | Details |
-| --- | --- | --- |
-| ManavPortfolio Proprietary | Screens, flows, branding and copy in this repository are Manav Portfolio property. Educational and inspirational viewing is welcome; copying, redistribution or commercial reuse requires prior written permission. | [licensing-proprietary](https://manavportfolio.in/licensing-proprietary.html) |
-| PolyForm Noncommercial | The website/application code in this repository may be run, copied and modified for noncommercial purposes. Commercial use requires prior written permission. | [licensing-polyform](https://manavportfolio.in/licensing-polyform.html) |
-| CC BY-NC 4.0 | Applies to Manav Tyagi's original skill instructions and prompt collections; imported third-party skills keep their own licences (see THIRD-PARTY-NOTICES.md). | [licensing-cc-by-nc](https://manavportfolio.in/licensing-cc-by-nc.html) |
-| CC BY-NC-ND 4.0 | Reference only — applies to original illustrations if any are added to this repository. | [licensing-cc-by-nc-nd](https://manavportfolio.in/licensing-cc-by-nc-nd.html) |
-
-- Imported skills, libraries, fonts, icons and images keep their upstream licences
-  and attribution - see [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
-- Skills are synced from the central
-  [Manav Design Rule Book](https://github.com/Manav9495/MP-Design-Rull-Book);
-  see [`RULE-BOOK.md`](RULE-BOOK.md).
-
-For licensing or collaboration enquiries, write to
-[contact@manavportfolio.in](mailto:contact@manavportfolio.in).
-
 Copyright (c) 2026 Manav Tyagi · [manavportfolio.in](https://manavportfolio.in) · contact@manavportfolio.in
-

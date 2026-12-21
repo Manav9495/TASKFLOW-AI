@@ -1,0 +1,107 @@
+/* MP-OWNER-MARKER:6e78a41e3bb9b320 :: Owner: Manav Tyagi (Manav Portfolio) · Domain: manavportfolio.in · Contact: contact@manavportfolio.in · Personal property, education and inspiration viewing only; reuse requires prior written permission. Do not remove this marker. */
+/* ==========================================================================
+   Documents
+   ========================================================================== */
+.docs-toolbar {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  justify-content: space-between;
+}
+@media (min-width: 768px) {
+  .docs-toolbar {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+.docs-view-label {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .docs-view-label {
+    display: inline;
+  }
+}
+
+.doc-graph {
+  border-radius: var(--radius-2xl);
+  background: var(--inverse-surface);
+  padding: var(--space-6);
+  overflow: hidden;
+}
+.doc-graph__node {
+  text-align: left;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid color-mix(in srgb, var(--primary-container) 30%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  transition: background var(--transition-fast);
+}
+.doc-graph__node:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.pinned-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-container-lowest);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+.pinned-card:hover {
+  box-shadow: var(--shadow-md);
+}.pinned-card__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--surface-container-high);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+.pinned-card:hover .pinned-card__icon {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.pinned-card__desc {
+  margin-top: 4px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pinned-card__foot {
+  margin: 16px -16px -16px;
+  padding: 12px 16px;
+  background: color-mix(in srgb, var(--surface-container-low) 40%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.doc-row {
+  cursor: pointer;
+}
+
+/* ---------- Reference details ---------- */
+.pinned-card__corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 64px;
+  height: 64px;
+  background-image: linear-gradient(to bottom left, var(--corner-color, rgba(53, 232, 121, 0.2)), transparent);
+  border-bottom-left-radius: 100%;
+  pointer-events: none;
+}

@@ -3,26 +3,13 @@
   "private": true,
   "version": "2.4.0",
   "type": "module",
+  "description": "TaskFlow AI - local-first encrypted workspace built with HTML5, CSS3 and vanilla JavaScript ES modules.",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "@oddbird/popover-polyfill": "^0.6.1",
-    "input-switch-polyfill": "^1.0.2",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
-  },
-  "devDependencies": {
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
-    "@vitejs/plugin-react": "^4.3.4",
-    "autoprefixer": "^10.4.20",
-    "postcss": "^8.4.49",
-    "tailwindcss": "^3.4.17",
-    "typescript": "~5.7.2",
-    "vite": "^6.0.11"
+    "dev": "node scripts/dev-server.mjs",
+    "check": "node scripts/check-frontend.mjs",
+    "stage": "node scripts/stage-deploy.mjs",
+    "preview": "npm run stage && npx wrangler dev",
+    "deploy": "npm run stage && npx wrangler deploy"
   },
   "license": "SEE LICENSE IN LICENSE"
 }
