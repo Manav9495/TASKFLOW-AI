@@ -122,8 +122,9 @@ Use **Lock Vault** in the profile menu to return to the login page.
 | Command | What it does |
 |---|---|
 | `npm run dev` | Serve the project root at http://localhost:5173 |
+| `npm run build` | Assemble the deployable site in `dist/` (`index.html` + `frontend/`) - the command the deployment platform runs |
 | `npm run check` | Validate module imports, asset paths, owner markers, duplicate ids and React leftovers |
-| `npm run stage` | Assemble the deployable site in `dist/` (`index.html` + `frontend/`) |
+| `npm run stage` | Alias of the build step |
 | `npm run preview` | Stage and preview the Worker locally with Wrangler |
 | `npm run deploy` | Stage and deploy the static frontend to Cloudflare Workers (requires Wrangler auth) |
 

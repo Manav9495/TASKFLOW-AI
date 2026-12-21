@@ -6,6 +6,7 @@
   "description": "TaskFlow AI - local-first encrypted workspace built with HTML5, CSS3 and vanilla JavaScript ES modules.",
   "scripts": {
     "dev": "node scripts/dev-server.mjs",
+    "build": "node scripts/stage-deploy.mjs",
     "check": "node scripts/check-frontend.mjs",
     "stage": "node scripts/stage-deploy.mjs",
     "preview": "npm run stage && npx wrangler dev",
